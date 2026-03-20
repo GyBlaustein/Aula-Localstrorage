@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Localstorage - Kanban Profissional</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quadro de Anotações</h1>
+            <div class="input-group">
+                <input type="text" id="inputTarefa" placeholder="Digite uma nova tarefa...">
+                <button onclick="adicionarTarefa()" class="btn-add">Salvar nome</button>
+                <button onclick="limparTudo()" class="btn-clear">Limpar nome</button>
+            </div>
+        </header>
+
+        <main class="kanban-board">
+            <div class="column" id="todo">
+                <div class="column-header">
+                    <h2>A Fazer</h2>
+                    <span class="count" id="count-todo">0</span>
+                </div>
+                <div class="task-list" id="list-todo" ondragover="permitirDrop(event)" ondrop="drop(event, 'todo')"></div>
+            </div>
+
+            <div class="column" id="doing">
+                <div class="column-header">
+                    <h2>Em Andamento</h2>
+                    <span class="count" id="count-doing">0</span>
+                </div>
+                <div class="task-list" id="list-doing" ondragover="permitirDrop(event)" ondrop="drop(event, 'doing')"></div>
+            </div>
+
+            <div class="column" id="done">
+                <div class="column-header">
+                    <h2>Concluído</h2>
+                    <span class="count" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="list-done" ondragover="permitirDrop(event)" ondrop="drop(event, 'done')"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p id="resultado">Carregando....</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
